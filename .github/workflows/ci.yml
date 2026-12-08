@@ -60,7 +60,7 @@ jobs:
       - name: Package macOS app
         run: |
           cd build/macos/Build/Products/Release
-          zip -r "${{ github.workspace }}/bilipure-macos.zip" "*.app"
+          zip -r -y "${{ github.workspace }}/bilipure-macos.zip" *.app
       - uses: actions/upload-artifact@v4
         with:
           name: bilipure-macos
