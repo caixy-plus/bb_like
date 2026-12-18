@@ -1,76 +1,141 @@
-# BiliPure · 轻享 B站
+<div align="center">
 
-一个基于 Flutter 构建的极简、纯净、跨平台哔哩哔哩（Bilibili）第三方客户端。无广告卡片、无冗余弹窗，专注视频浏览、弹幕互动与沉浸式播放体验。
+<h1>BiliPure</h1>
 
-## 特性亮点
+<p><strong>Minimalist, Ad-Free Cross-Platform Bilibili Client Built with Flutter</strong></p>
 
-- **极简双主题设计**：内置「浅色 Editorial Alabaster」与「深色 Cinema Obsidian」主题，支持跟随系统切换。
-- **实时直连 B站接口**：完整接入 `buvid` 指纹初始化与 WBI 签名机制（`wts` + `w_rid`），游客免登即可流畅浏览与播放。
-- **沉浸式视频播放**：基于 `media_kit`（libmpv）驱动，支持实时 XML 弹幕叠加（滚动/顶部/底部）、倍速调节、清晰度切换、多 P 选集、全屏播放与快捷键操控。
-- **全站发现与检索**：首页推荐、综合热门 / 入站必刷、14 分区排行榜、热搜榜、搜索联想与多维排序。
-- **UP 主空间与个人中心**：查看 UP 主主页与投稿列表；支持 B站 App 扫码登录解锁 1080P 高画质与完整评论区；本地持久化收藏夹、观看历史与弹幕偏好。
-- **跨平台自适应布局**：桌面端（Windows / macOS）采用左侧边栏 + 2~5 列自适应网格与双栏影院播放页；移动端（Android）自动切换底部导航与横屏沉浸全屏。
+<p>Browse recommendations, rankings, search, and creator spaces with zero ad cards or pop-ups — powered by direct WBI-signed API access and libmpv playback with live XML danmaku.</p>
 
-## 平台支持
+<p>
+  <a href="https://github.com/caixy-plus/bb_like/releases/latest"><img src="https://img.shields.io/github/v/release/caixy-plus/bb_like?style=flat-square&label=Release&color=blue" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Android-555555?style=flat-square" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Stack-Flutter_%2B_libmpv-02569B?style=flat-square" alt="Flutter + libmpv" />
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/caixy-plus/bb_like?style=flat-square&label=License" alt="MIT License" /></a>
+</p>
 
-| 平台 | 状态 | 说明 |
-| --- | --- | --- |
-| **Windows** | ✅ 已支持 | 支持键盘快捷键与自适应大屏布局 |
-| **macOS** | ✅ 已适配 | 已配置 App Sandbox 网络权限、ATS 媒体放行与原生窗口尺寸 |
-| **Android** | ✅ 已适配 | minSdk 21+，支持明文媒体节点放行与横屏沉浸全屏 |
+<p>
+  <strong>English</strong> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-## 桌面端快捷键（播放页）
+<p>
+  <a href="#highlights">Highlights</a> ·
+  <a href="#download--install">Download</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#disclaimer">Disclaimer</a> ·
+  <a href="#for-developers">For Developers</a>
+</p>
 
-| 按键 | 功能 |
-| --- | --- |
-| `Space` | 播放 / 暂停 |
-| `←` / `→` | 快退 / 快进 5 秒 |
-| `↑` / `↓` | 音量 +10% / -10% |
-| `D` | 开启 / 关闭弹幕 |
-| `F` | 进入 / 退出全屏 |
-| `Esc` | 退出全屏 |
+</div>
 
-## 本地开发与构建
+---
 
-### 环境要求
+## Highlights
 
-- Flutter `3.41+`（Dart SDK `^3.11.5`）
-- Windows：Visual Studio（Desktop development with C++）
-- macOS：Xcode + CocoaPods
-- Android：Android SDK（API 21+）+ JDK 17
+- **Minimalist Dual Themes** — Features curated **Editorial Alabaster (Light)** and **Cinema Obsidian (Dark)** themes with automatic system theme switching.
+- **Direct WBI-Signed API Access** — Integrates `buvid` fingerprint initialization and WBI request signing (`wts` + `w_rid`) so guests can browse and stream smoothly without mandatory login.
+- **Immersive `media_kit` (libmpv) Playback** — Renders real-time XML danmaku overlays (scrolling, top, bottom) alongside playback speed, stream quality selection, multi-part episodes, fullscreen mode, and desktop keyboard shortcuts.
+- **Full Discovery & Search** — Supports home feed recommendations, popular & must-watch charts, 14-category rankings, trending searches, autocomplete suggestions, and multi-sort filtering.
+- **Creator Spaces & QR Login** — Browse creator profiles and uploads, sign in via Bilibili App QR code to unlock 1080P streams and full comment threads, and persist favorites, watch history, and danmaku preferences locally.
+- **Adaptive Desktop & Mobile Layouts** — Uses a sidebar rail, 2–5 column adaptive grid, and two-column theater view on desktop (`Windows / macOS`), switching seamlessly to bottom navigation and landscape fullscreen on `Android`.
 
-### 运行命令
+---
+
+## Download & Install
+
+Prebuilt packages are published on [GitHub Releases](https://github.com/caixy-plus/bb_like/releases):
+
+| Platform | Package | Download |
+| :--- | :--- | :--- |
+| **Windows** (x64) | `.zip` (`BiliPure-v1.0.0-windows.zip`) | [Latest Release](https://github.com/caixy-plus/bb_like/releases/latest) |
+| **macOS** | `.zip` (`BiliPure-v1.0.0-macos.zip`) | [Latest Release](https://github.com/caixy-plus/bb_like/releases/latest) |
+| **Android** (API 21+) | `.apk` (`BiliPure-v1.0.0-android.apk`) | [Latest Release](https://github.com/caixy-plus/bb_like/releases/latest) |
+
+---
+
+## Quick Start
+
+### Run or Build from Source (`Flutter 3.41+`, `Dart ^3.11.5`)
 
 ```bash
-# 安装依赖
+# 1. Clone the repository and install dependencies
+git clone https://github.com/caixy-plus/bb_like.git
+cd bb_like
 flutter pub get
 
-# 静态分析与单元测试
-flutter analyze
-flutter test
-
-# 运行对应平台
+# 2. Run on your target platform
 flutter run -d windows
 flutter run -d macos
 flutter run -d android
 
-# 构建发布包
+# 3. Build release artifacts
 flutter build windows --release
 flutter build macos --release
 flutter build apk --release
 ```
 
-## 技术栈
+> [!TIP]
+> Platform build prerequisites: **Windows** requires Visual Studio (Desktop development with C++), **macOS** requires Xcode + CocoaPods, and **Android** requires Android SDK (API 21+) + JDK 17.
 
-- **UI 框架**：Flutter Material 3
-- **网络与签名**：`dio`、`crypto`（WBI 签名）
-- **视频引擎**：`media_kit`、`media_kit_video`、`media_kit_libs_video`
-- **本地存储与扫码**：`shared_preferences`、`qr_flutter`
+---
 
-## 免责声明
+## Disclaimer
 
-本项目仅用于学习与技术研究，所有视频与图文内容均来自哔哩哔哩官方公开网页端接口，版权归原作者及哔哩哔哩所有。请勿用于任何商业或违反平台服务条款的用途。
+This project is intended solely for **educational and technical research** purposes. All video streams, metadata, and images originate from Bilibili's public web endpoints, and all copyrights remain with the original creators and Bilibili. Do not use this software for commercial purposes or in violation of platform terms of service.
 
-## License
+---
 
-基于 [MIT License](LICENSE) 开源。
+## For Developers
+
+<details>
+<summary><b>Desktop Player Keyboard Shortcuts</b></summary>
+
+| Key | Action |
+| :--- | :--- |
+| `Space` | Play / Pause |
+| `←` / `→` | Seek backward / forward 5 seconds |
+| `↑` / `↓` | Volume `+10%` / `-10%` |
+| `D` | Toggle danmaku overlay |
+| `F` | Enter / Exit fullscreen |
+| `Esc` | Exit fullscreen |
+
+</details>
+
+<details>
+<summary><b>Tech Stack &amp; Project Structure</b></summary>
+
+- **UI Framework**: Flutter Material 3
+- **Networking & Signing**: `dio`, `crypto` (WBI signing)
+- **Video Engine**: `media_kit`, `media_kit_video`, `media_kit_libs_video`
+- **Local Persistence & QR**: `shared_preferences`, `qr_flutter`
+
+```text
+lib/
+├── main.dart                          # Application entry point
+├── models/bili_models.dart            # Video, danmaku, user & ranking models
+├── screens/                           # Feed, Popular, Ranking, Search, UpSpace, Player & Library
+├── services/                          # app_controller, bili_api, wbi_signer
+├── theme/app_theme.dart               # Editorial Alabaster & Cinema Obsidian themes
+└── widgets/                           # Danmaku overlay, QR login, responsive video grid & cards
+```
+
+</details>
+
+<details>
+<summary><b>Verification Commands</b></summary>
+
+```bash
+flutter analyze --no-fatal-infos
+flutter test
+```
+
+</details>
+
+---
+
+## Community & License
+
+- Feedback and bug reports: [GitHub Issues](https://github.com/caixy-plus/bb_like/issues) · [Releases](https://github.com/caixy-plus/bb_like/releases)
+- Pull requests are welcome! Please run `flutter analyze --no-fatal-infos` and `flutter test` before submitting.
+
+Licensed under the [MIT License](LICENSE).
